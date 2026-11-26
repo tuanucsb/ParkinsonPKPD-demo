@@ -1,0 +1,16 @@
+{
+  "name": "Patient 1 — Parkinson's PK/PD Companion & Dosage Optimizer",
+  "short_name": "Patient 1 PD PK/PD",
+  "description": "Gen-4 RSI Calibrated Parkinson's PK/PD Simulator & Daily Symptom Diary for Patient 1",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0b1120",
+  "theme_color": "#2563eb",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%232563eb'/><text x='50' y='67' font-size='52' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='bold'>PD</text></svg>",
+      "sizes": "192x192",
+      "type": "image/svg+xml"
+    }
+  ]
+}

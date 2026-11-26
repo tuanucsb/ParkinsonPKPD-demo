@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>try{document.querySelector('meta[name="color-scheme"]').content=localStorage.getItem("color-scheme")??"light dark";}catch{}</script>
+  <title>ParkinsonPKPD — Closed-Loop Multi-System QSP Digital Twin &amp; Live Dosage Optimization Showcase</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand-group">
+        <div class="brand-mark" aria-hidden="true">PK</div>
+        <div>
+          <h1 class="brand-title">ParkinsonPKPD</h1>
+          <p class="brand-sub">Multi-System QSP Digital Twin · 20,160-Min Bayesian Calibration · Trust-Region MPC Dosage Optimizer</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <a href="companion.html" class="btn btn-emerald" title="Open the full interactive Voice, Meal, Stroop & Diary Companion App for Patient 1">
+          🩺 Patient 1 Companion App &rarr;
+        </a>
+        <button type="button" id="open-save-hub-btn" class="btn" title="Save checkpoints, export/import JSON, or copy shareable link">
+          💾 <span id="header-save-label">Save &amp; Sync</span>
+        </button>
+        <button type="button" id="theme-toggle" class="btn" title="Toggle light or dark appearance">
+          <span class="theme-opt-dark">◑ <span>Dark theme</span></span>
+          <span class="theme-opt-light">☀ <span>Light theme</span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero" aria-label="Closed-loop optimization overview metrics">
+      <div class="notice-banner">
+        <strong>Interactive Quantitative Systems Pharmacology (QSP) Research Showcase (Client-Side Simulation):</strong>
+        Demonstrates how coupling peripheral/BBB levodopa pharmacokinetics, multi-nutrient meal competition (<code>LAT1</code>/pyloric lag), cortical dopamine–acetylcholine cognition circuits, and pharmacogenomics enables automated closed-loop dosage optimization from minute-by-minute tracking. Uses synthetic reference data for <strong>Patient 1</strong> (born 1964, age 62, Early-Onset PD, 14.5y duration) — research demonstration, not autonomous clinical prescribing software.
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">Good Motor ON (16h Day)</div>
+          <div class="kpi-value emerald">4.4 h &rarr; 14.3 h</div>
+          <div class="kpi-note">+225% functional mobility gain</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Troublesome Dyskinesia</div>
+          <div class="kpi-value emerald">1.92 h &rarr; 0.00 h</div>
+          <div class="kpi-note">100% elimination (Goetz &lt; 1.5)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Waking Motor OFF Time</div>
+          <div class="kpi-value accent">9.70 h &rarr; 1.72 h</div>
+          <div class="kpi-note">-82% trough &amp; meal No-ON time</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Cortical Brain Clarity</div>
+          <div class="kpi-value purple">57.1 &rarr; 88.4 / 100</div>
+          <div class="kpi-note">Inverted-U sweet spot + NBM ACh</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Bayesian MAP Error</div>
+          <div class="kpi-value accent">&plusmn;30.1% &rarr; &plusmn;4.4%</div>
+          <div class="kpi-note">Assimilating 20,160 1-min samples</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Clinical Utility J(u)</div>
+          <div class="kpi-value emerald">-55.4 &rarr; +168.2</div>
+          <div class="kpi-note">Monotonic 14-day MPC ascent</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="tabs-shell">
+      <div class="tablist scroller" focusgroup="tablist nomemory" role="tablist" aria-label="ParkinsonPKPD interactive walkthrough">
+        <button type="button" role="tab" id="tab-architecture" aria-selected="true" focusgroupstart>1. How Closed-Loop QSP Works</button>
+        <button type="button" role="tab" id="tab-replay" aria-selected="false">2. 14-Day Live Optimization (20,160 Mins)</button>
+        <button type="button" role="tab" id="tab-sandbox" aria-selected="false">3. Live 24h Digital Twin &amp; MPC Optimizer</button>
+        <button type="button" role="tab" id="tab-genetics" aria-selected="false">4. EOPD Genetics &amp; DBS vs. Pump</button>
+        <button type="button" role="tab" id="tab-knowledgebase" aria-selected="false">5. PubMed Knowledgebase (18 Studies)</button>
+      </div>
+
+      <div class="tabpanels-stack">
+        <!-- TAB 1: ARCHITECTURE & MECHANISTIC PIPELINE -->
+        <section role="tabpanel" id="panel-architecture" aria-labelledby="tab-architecture">
+          <div class="panel-inner">
+            <h2 class="section-title">Why Pulsatile Oral Dosing Fails After 14.5 Years — And How Multi-System QSP Solves It</h2>
+            <p class="section-lead">
+              In early Parkinson's disease, surviving substantia nigra terminals store exogenous levodopa inside <code>VMAT2</code> vesicles and release dopamine smoothly for hours. By Year 14.5 in Early-Onset PD (<strong>Patient 1</strong>, onset age 47, current age 62), presynaptic buffering has collapsed (&gt;90% denervation): striatal dopamine tracks plasma swings with a 22.5-minute equilibration half-life while meals, <code>COMT</code> clearance, and cortical cholinergic dips create compounding motor and cognitive crashes. Click each stage below to inspect the coupled model.
+            </p>
+
+            <div class="stage-rail" id="stage-rail" role="group" aria-label="Five-stage QSP and closed-loop control pipeline"></div>
+
+            <div class="stage-detail-card" id="stage-detail-card">
+              <div class="detail-block">
+                <h3>Pathophysiological Bottleneck</h3>
+                <p id="stage-failure-text"></p>
+              </div>
+              <div class="detail-block">
+                <h3>Governing QSP &amp; Control Equation</h3>
+                <div class="equation-box mono" id="stage-equation-text"></div>
+              </div>
+              <div class="detail-block">
+                <h3>Precision Clinical &amp; Algorithmic Lever</h3>
+                <p id="stage-lever-text"></p>
+              </div>
+            </div>
+
+            <div class="compare-grid">
+              <div class="card-box">
+                <h3>🔴 Day 1 Unoptimized Regimen (Standard Clinic Schedule)</h3>
+                <p style="margin:0;font-size:0.8rem;color:var(--muted);">High pulsatile oral boluses colliding with unbuffered daytime protein/fat meals.</p>
+                <ul class="metric-list">
+                  <li><span>Schedule</span><strong class="mono">245 mg @ 06:00 + 3&times;185 mg Q4.0h</strong></li>
+                  <li><span>12:15 Lunch Meal</span><strong class="mono">34g Protein, 22g Fat (No Water)</strong></li>
+                  <li><span>Daytime BBB LAT1 Efficiency</span><strong style="color:var(--rose);">Drops to &lt;34% post-lunch</strong></li>
+                  <li><span>Good Motor ON / Waking OFF</span><strong style="color:var(--rose);">4.40 h ON / 9.70 h OFF</strong></li>
+                  <li><span>Troublesome Dyskinesia</span><strong style="color:var(--rose);">1.92 h (Peak 2.90 / 4.0)</strong></li>
+                  <li><span>Mean Cortical Brain Clarity</span><strong style="color:var(--amber);">57.1 / 100 (Afternoon Fog)</strong></li>
+                </ul>
+              </div>
+
+              <div class="card-box">
+                <h3>🟢 Day 14 Closed-Loop Converged Regimen (Bayesian MAP + MPC)</h3>
+                <p style="margin:0;font-size:0.8rem;color:var(--muted);">Micro-fractionated boluses + meal de-collision + peripheral PK &amp; cortical ACh shields.</p>
+                <ul class="metric-list">
+                  <li><span>Schedule</span><strong class="mono">95 mg (Disp+Vit C) + 5&times;75 mg Q3.05h</strong></li>
+                  <li><span>12:15 Lunch Meal</span><strong class="mono">3g Prot, 5g Fat + 250mL Pre-Water</strong></li>
+                  <li><span>Synergistic Adjuncts</span><strong>Opicapone + Rotigotine + Gocovri + Riva</strong></li>
+                  <li><span>Good Motor ON / Waking OFF</span><strong style="color:var(--emerald);">14.30 h ON / 1.72 h OFF</strong></li>
+                  <li><span>Troublesome Dyskinesia</span><strong style="color:var(--emerald);">0.00 h (Peak 1.29 / 4.0)</strong></li>
+                  <li><span>Mean Cortical Brain Clarity</span><strong style="color:var(--emerald);">88.4 / 100 (Sharp Focus)</strong></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 2: 14-DAY MINUTE-BY-MINUTE LIVE OPTIMIZATION REPLAY -->
+        <section role="tabpanel" id="panel-replay" aria-labelledby="tab-replay" hidden="until-found">
+          <div class="panel-inner">
+            <h2 class="section-title">14-Day Minute-by-Minute Tracking (20,160 Minutes) &amp; Closed-Loop Dosage Optimization</h2>
+            <p class="section-lead">
+              Watch how our two-stage feedback controller starts from an uncalibrated population prior on Day 1, assimilates <strong>1,440 minute-level wearable IMU and symptom observations every day</strong> via Recursive Bayesian Maximum A Posteriori (<code>MAP</code>) estimation, and applies safety-constrained Trust-Region Model Predictive Control (<code>MPC</code>, max step <code>|&Delta;D| &le; 30 mg/day</code>) to converge on Patient 1's personal optimum by Day 14.
+            </p>
+
+            <div class="replay-toolbar">
+              <div class="replay-top">
+                <div>
+                  <strong id="replay-day-heading" style="font-size:0.95rem;">Day 14 — Phase 4: Converged Optimum</strong>
+                  <div id="replay-mins-sub" class="mono" style="font-size:0.75rem;color:var(--muted);">Cumulative Wearable Stream Assimilated: 20,160 / 20,160 minutes</div>
+                </div>
+                <div style="display:flex;flex-wrap:wrap;gap:0.5rem;">
+                  <button type="button" id="btn-autoplay-14d" class="btn btn-primary">▶ Auto-Play Days 1 &rarr; 14</button>
+                  <button type="button" id="btn-step-prev" class="btn">&larr; Prev Day</button>
+                  <button type="button" id="btn-step-next" class="btn">Next Day &rarr;</button>
+                  <button type="button" id="btn-push-to-sandbox" class="btn btn-emerald">Load This Day in Sandbox &rarr;</button>
+                </div>
+              </div>
+              <input type="range" id="replay-day-slider" min="1" max="14" step="1" value="14" aria-label="Select optimization day from 1 to 14" style="width:100%;">
+              <div class="day-pills" id="replay-day-pills"></div>
+            </div>
+
+            <div class="kpi-grid" style="margin-bottom:0.5rem;">
+              <div class="kpi-card">
+                <div class="kpi-label">Day Regimen u^(d)</div>
+                <div class="kpi-value accent" id="rep-kpi-dose" style="font-size:1.05rem;">95 / 75 mg Q3.05h</div>
+                <div class="kpi-note" id="rep-kpi-meal">Lunch: 3g Prot (+250mL H2O)</div>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-label">Motor ON / OFF</div>
+                <div class="kpi-value emerald" id="rep-kpi-on" style="font-size:1.05rem;">14.30h ON / 1.72h OFF</div>
+                <div class="kpi-note" id="rep-kpi-updrs">Mean Waking UPDRS: 18.2</div>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-label">Dyskinesia (&ge;1.5)</div>
+                <div class="kpi-value" id="rep-kpi-dys" style="font-size:1.05rem;">0.00 h (Peak 1.29)</div>
+                <div class="kpi-note">NMDA + Micro-Bolus Shield</div>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-label">Stage A MAP &theta;&#770;^(d)</div>
+                <div class="kpi-value purple" id="rep-kpi-theta" style="font-size:1.02rem;">CL 31.7 · ke0 1.85</div>
+                <div class="kpi-note" id="rep-kpi-uncert">Posterior Uncertainty: &plusmn;4.4%</div>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-label">Stage B Utility J(u)</div>
+                <div class="kpi-value emerald" id="rep-kpi-util" style="font-size:1.05rem;">+168.2 pts</div>
+                <div class="kpi-note" id="rep-kpi-cog">Mean Brain Clarity: 88.4/100</div>
+              </div>
+            </div>
+
+            <div class="decision-callout">
+              <div style="font-weight:800;margin-bottom:0.25rem;" id="rep-decision-title">⚙️ Closed-Loop Controller Action (Day 14):</div>
+              <div id="rep-decision-body"></div>
+            </div>
+
+            <div class="charts-2x2">
+              <div class="chart-card">
+                <h3>A. Within-Day 24h Motor Stream: Day 1 Baseline vs. Selected Day</h3>
+                <p class="chart-sub">Dashed red = Day 1 unoptimized UPDRS-III | Solid green = Selected Day UPDRS-III + 1-min wearable IMU dots</p>
+                <canvas id="canvas-rep-updrs" class="plot-canvas" width="580" height="225"></canvas>
+              </div>
+              <div class="chart-card">
+                <h3>B. Within-Day Striatal Biophase Ce(t), BBB LAT1 % &amp; Brain Clarity</h3>
+                <p class="chart-sub">Blue = Striatal Ce (&mu;g/mL) inside green therapeutic band | Purple = Cortical Brain Clarity (0–100)</p>
+                <canvas id="canvas-rep-ce" class="plot-canvas" width="580" height="225"></canvas>
+              </div>
+              <div class="chart-card">
+                <h3>C. 14-Day Clinical Trajectory (Click Any Day on Plot)</h3>
+                <p class="chart-sub">Green = Good Motor ON (h) | Red = Waking OFF (h) | Rose dashed = Dyskinesia (h) | Purple = Brain Clarity</p>
+                <canvas id="canvas-rep-14d-outcomes" class="plot-canvas" width="580" height="225"></canvas>
+              </div>
+              <div class="chart-card">
+                <h3>D. Bayesian MAP Parameter Convergence &amp; Utility J(u^(d)) Ascent</h3>
+                <p class="chart-sub">Bars = Clinical Utility J(u) (-55.4 &rarr; +168.2) | Amber curve = Posterior Parameter Uncertainty (&plusmn;30.1% &rarr; &plusmn;4.4%)</p>
+                <canvas id="canvas-rep-14d-utility" class="plot-canvas" width="580" height="225"></canvas>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 3: INTERACTIVE 24H DIGITAL TWIN SANDBOX & LIVE IN-BROWSER MPC OPTIMIZER -->
+        <section role="tabpanel" id="panel-sandbox" aria-labelledby="tab-sandbox" hidden="until-found">
+          <div class="panel-inner">
+            <h2 class="section-title">Interactive 24-Hour Multi-System QSP Digital Twin &amp; Live Browser MPC Optimizer</h2>
+            <p class="section-lead">
+              Test any combination of oral levodopa doses, dosing intervals, lunch protein/fat loads, anticholinergic hazards, or continuous subcutaneous infusion on <strong>Patient 1's calibrated digital twin</strong> — or click <strong>⚡ Run Live MPC Auto-Optimizer</strong> from any broken schedule to watch the algorithm compute the optimal personalized regimen in real time. All adjustments auto-save locally.
+            </p>
+
+            <div class="preset-row">
+              <button type="button" class="btn" data-preset="unoptimized">1. Unoptimized Baseline (245/185mg + Pho Lunch)</button>
+              <button type="button" class="btn" data-preset="meal_prd">2. Meal De-Collision Only (PRD + 250mL Water)</button>
+              <button type="button" class="btn" data-preset="acb_hazard">3. Cognitive / Anticholinergic Hazard (ACB=3)</button>
+              <button type="button" class="btn btn-primary" data-preset="optimal_oral">4. Closed-Loop Oral Optimum (95/75mg Q3.1h)</button>
+              <button type="button" class="btn" data-preset="subq_pump">5. 24h SubQ Foslevodopa Pump (Vyalev)</button>
+              <button type="button" id="btn-run-live-mpc" class="btn btn-emerald">⚡ Run Live MPC Auto-Optimizer on Current Sliders</button>
+            </div>
+
+            <div class="sandbox-layout">
+              <aside class="controls-panel" aria-label="Digital twin dosage, meal, and cognition controls">
+                <div class="ctrl-group">
+                  <label class="slider-head" for="sb-morn"><span>06:00 Morning Load (IR)</span><span class="mono" id="sb-morn-val">95 mg</span></label>
+                  <input type="range" id="sb-morn" min="50" max="250" step="5" value="95">
+                </div>
+                <div class="ctrl-group">
+                  <label class="slider-head" for="sb-maint"><span>Daytime Maintenance Dose</span><span class="mono" id="sb-maint-val">75 mg</span></label>
+                  <input type="range" id="sb-maint" min="50" max="200" step="5" value="75">
+                </div>
+                <div class="ctrl-group">
+                  <label class="slider-head" for="sb-int"><span>Dosing Interval</span><span class="mono" id="sb-int-val">3.10 h</span></label>
+                  <input type="range" id="sb-int" min="2.5" max="4.5" step="0.05" value="3.10">
+                </div>
+                <div class="ctrl-group">
+                  <label class="slider-head" for="sb-prot"><span>12:15 Lunch Protein (LAT1)</span><span class="mono" id="sb-prot-val">3 g</span></label>
+                  <input type="range" id="sb-prot" min="0" max="45" step="1" value="3">
+                </div>
+                <div class="ctrl-group">
+                  <label class="slider-head" for="sb-fat"><span>12:15 Lunch Fat (Pyloric Lag)</span><span class="mono" id="sb-fat-val">5 g</span></label>
+                  <input type="range" id="sb-fat" min="0" max="30" step="1" value="5">
+                </div>
+
+                <hr style="border:none;border-top:1px solid var(--border);width:100%;margin:0.1rem 0;">
+
+                <label class="check-row"><input type="checkbox" id="sb-disp" checked><span><strong>Dispersed + 200mg Vit C</strong> (cuts morning lag 15m &rarr; 7m)</span></label>
+                <label class="check-row"><input type="checkbox" id="sb-water" checked><span><strong>250mL Pre-Meal Water</strong> (-45% post-meal BP brain fog)</span></label>
+                <label class="check-row"><input type="checkbox" id="sb-opi" checked><span><strong>Opicapone 50mg HS</strong> (-35% COMT CL/F &amp; 3-OMD)</span></label>
+                <label class="check-row"><input type="checkbox" id="sb-roti" checked><span><strong>Rotigotine 4mg + Rasagiline</strong> (tonic basal floor)</span></label>
+                <label class="check-row"><input type="checkbox" id="sb-goco" checked><span><strong>Amantadine ER 137mg</strong> (+35% NMDA LID ceiling)</span></label>
+                <label class="check-row"><input type="checkbox" id="sb-riva" checked><span><strong>Rivastigmine Patch</strong> (+13.5 NBM Clarity pts)</span></label>
+                <label class="check-row"><input type="checkbox" id="sb-walk" checked><span><strong>09:15 Walk + 15:15 Brain Training</strong> (+BDNF)</span></label>
+                <label class="check-row"><input type="checkbox" id="sb-acb"><span style="color:var(--rose);"><strong>Anticholinergic Hazard (ACB=3)</strong> (M1 blockade)</span></label>
+                <label class="check-row"><input type="checkbox" id="sb-pump"><span style="color:var(--emerald);"><strong>24h SubQ Foslevodopa Pump</strong> (bypasses gut)</span></label>
+              </aside>
+
+              <div>
+                <div class="kpi-grid" style="margin-bottom:0.85rem;">
+                  <div class="kpi-card">
+                    <div class="kpi-label">Good Motor ON</div>
+                    <div class="kpi-value emerald" id="sb-kpi-on" style="font-size:1.15rem;">14.3 h</div>
+                    <div class="kpi-note" id="sb-kpi-on-pct">89.4% of 16h waking</div>
+                  </div>
+                  <div class="kpi-card">
+                    <div class="kpi-label">Waking OFF</div>
+                    <div class="kpi-value" id="sb-kpi-off" style="font-size:1.15rem;">1.7 h</div>
+                    <div class="kpi-note">UPDRS-III &gt; 26 pts</div>
+                  </div>
+                  <div class="kpi-card">
+                    <div class="kpi-label">Dyskinesia (&ge;1.5)</div>
+                    <div class="kpi-value" id="sb-kpi-dys" style="font-size:1.15rem;">0.0 h</div>
+                    <div class="kpi-note" id="sb-kpi-pkdys">Peak: 1.29 / 4.0</div>
+                  </div>
+                  <div class="kpi-card">
+                    <div class="kpi-label">Brain Clarity</div>
+                    <div class="kpi-value purple" id="sb-kpi-cog" style="font-size:1.15rem;">88 / 100</div>
+                    <div class="kpi-note" id="sb-kpi-hal">Halluc Risk: 0.50 / 4</div>
+                  </div>
+                  <div class="kpi-card">
+                    <div class="kpi-label">Utility J(u)</div>
+                    <div class="kpi-value accent" id="sb-kpi-util" style="font-size:1.15rem;">+168.2</div>
+                    <div class="kpi-note" id="sb-kpi-ledd">LEDD: 1,105 mg</div>
+                  </div>
+                </div>
+
+                <div id="sb-mpc-banner" class="decision-callout" style="margin-top:0;margin-bottom:0.85rem;">
+                  <strong>Live Clinical &amp; Meal Traffic-Light Interpretation:</strong> <span id="sb-advisory-text"></span>
+                </div>
+
+                <div style="display:flex;flex-direction:column;gap:0.85rem;">
+                  <div class="chart-card">
+                    <h3>Panel 1: 24-Hour Plasma Cp(t), Striatal Biophase Ce(t) &amp; BBB LAT1 Efficiency</h3>
+                    <p class="chart-sub">Blue = Plasma Cp | Amber = Striatal Ce_eff | Green band = Safe Motor Window [EC50_motor, EC50_dys]</p>
+                    <canvas id="canvas-sb-pk" class="plot-canvas" width="760" height="195"></canvas>
+                  </div>
+                  <div class="chart-card">
+                    <h3>Panel 2: Motor MDS-UPDRS Part III (0–50) &amp; Peak-Dose Dyskinesia (0–4)</h3>
+                    <p class="chart-sub">Indigo = MDS-UPDRS Part III (&le;26 = Functional ON) | Rose = Goetz Dyskinesia Score (&ge;1.5 = Troublesome)</p>
+                    <canvas id="canvas-sb-pd" class="plot-canvas" width="760" height="195"></canvas>
+                  </div>
+                  <div class="chart-card">
+                    <h3>Panel 3: Cortical Brain Clarity (0–100) &amp; Evening Confusion / Hallucination Risk (0–4)</h3>
+                    <p class="chart-sub">Teal = Cortical Executive Clarity | Purple dashed = Hyper-Dopaminergic / Hypo-Cholinergic Hallucination Risk</p>
+                    <canvas id="canvas-sb-cog" class="plot-canvas" width="760" height="195"></canvas>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 4: EOPD PHARMACOGENOMICS & ADVANCED THERAPY STRATIFICATION -->
+        <section role="tabpanel" id="panel-genetics" aria-labelledby="tab-genetics" hidden="until-found">
+          <div class="panel-inner">
+            <h2 class="section-title">Early-Onset PD (Age 62, Onset Age 47) Pharmacogenomics &amp; Device-Aided Therapy Stratification</h2>
+            <p class="section-lead">
+              At age 62 after 14.5 years of Early-Onset PD, genotype dramatically alters cortical cholinergic reserve, peripheral levodopa clearance, and whether a patient should receive <strong>Bilateral STN/GPi Deep Brain Stimulation (DBS)</strong> versus non-surgical <strong>24-Hour Subcutaneous Foslevodopa Infusion (Vyalev)</strong>. Upload a clinical <code>.vcf</code> / 23andMe file (100% parsed locally in browser) or click any EOPD genotype row below.
+            </p>
+
+            <div style="display:flex;flex-wrap:wrap;gap:0.6rem;margin-bottom:1rem;align-items:center;">
+              <label class="btn btn-primary">
+                📂 Load VCF / 23andMe File Locally
+                <input type="file" id="demo-vcf-input" accept=".vcf,.txt,.csv,.json" hidden>
+              </label>
+              <button type="button" id="btn-load-sample-vcf" class="btn btn-emerald">🧪 Simulate Patient 1 Sample EOPD VCF</button>
+              <span id="vcf-parse-status" class="mono" style="font-size:0.78rem;color:var(--muted);">Active Profile: LRRK2 G2385R + COMT Val/Met + SLC7A5 LAT1-Sensitive</span>
+            </div>
+
+            <div class="charts-2x2" style="margin-bottom:1.15rem;">
+              <div class="chart-card">
+                <h3>Genotype Stratification: Bilateral DBS vs. 24h SubQ Pump vs. Brain Clarity</h3>
+                <p class="chart-sub">Blue = STN/GPi-DBS Suitability | Green = 24h SubQ Foslevodopa Pump Suitability | Purple = Mean Waking Brain Clarity</p>
+                <canvas id="canvas-gene-bars" class="plot-canvas" width="580" height="225"></canvas>
+              </div>
+              <div class="card-box" id="gene-selected-card">
+                <h3 id="gene-card-title">Selected Genotype Clinical Guidance</h3>
+                <p id="gene-card-dbs" style="font-size:0.84rem;margin:0.5rem 0;"></p>
+                <p id="gene-card-neuro" style="font-size:0.84rem;margin:0.5rem 0;color:var(--emerald);font-weight:600;"></p>
+                <div class="equation-box mono" id="gene-card-mods"></div>
+              </div>
+            </div>
+
+            <div class="data-table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>EOPD Genotype Profile (Age 62)</th>
+                    <th>COMT Prior</th>
+                    <th>Good ON (Oral Opt)</th>
+                    <th>Mean Brain Clarity</th>
+                    <th>STN/GPi-DBS Score</th>
+                    <th>24h SubQ Pump Score</th>
+                    <th>Primary Precision Action</th>
+                  </tr>
+                </thead>
+                <tbody id="gene-table-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 5: PUBMED CLINICAL KNOWLEDGEBASE -->
+        <section role="tabpanel" id="panel-knowledgebase" aria-labelledby="tab-knowledgebase" hidden="until-found">
+          <div class="panel-inner">
+            <h2 class="section-title">PubMed-Grounded Quantitative Clinical &amp; PK/PD Knowledgebase (18 Peer-Reviewed Studies)</h2>
+            <p class="section-lead">
+              Every differential equation, transporter inhibition constant, cortical Inverted-U threshold, and device-aided therapy rule in ParkinsonPKPD is grounded in peer-reviewed clinical pharmacology and neurology literature retrieved via NCBI PubMed. Filter by QSP domain or keyword below.
+            </p>
+
+            <div class="filter-bar">
+              <input type="search" id="kb-search" placeholder="Search title, author, mechanism (e.g. foslevodopa, LAT1, ke0, cholinergic, GBA1)..." aria-label="Search PubMed knowledgebase">
+              <select id="kb-pillar" aria-label="Filter by QSP pillar">
+                <option value="ALL">All 5 QSP Pillars (18 Studies)</option>
+                <option value="PK/PD & Biophase">1. PK/PD &amp; Biophase Equilibration</option>
+                <option value="GI & Meal Barriers">2. GI Motility &amp; Meal LAT1 Barriers</option>
+                <option value="Cortical Cognition QSP">3. Cortical Cognition &amp; Cholinergic QSP</option>
+                <option value="EOPD Pharmacogenomics">4. EOPD Genetics &amp; Subtypes</option>
+                <option value="Continuous Delivery & DBS">5. SubQ Pump &amp; DBS Stratification</option>
+                <option value="Closed-Loop & Biosensors">6. Closed-Loop Sensing &amp; Control</option>
+              </select>
+            </div>
+
+            <div class="data-table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>PMID / Year</th>
+                    <th>QSP Pillar</th>
+                    <th>Study &amp; Journal</th>
+                    <th>Quantitative Role in ParkinsonPKPD Engine</th>
+                  </tr>
+                </thead>
+                <tbody id="kb-table-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- NATIVE ACCESSIBLE MODAL DIALOG FOR LOCAL DATA PERSISTENCE & SHARING -->
+  <dialog id="save-hub-dialog" closedby="any" aria-labelledby="save-hub-title" class="save-dialog">
+    <div style="display:flex;justify-content:space-between;align-items:start;gap:1rem;margin-bottom:0.85rem;">
+      <div>
+        <h1 id="save-hub-title" style="margin:0;font-size:1.15rem;font-weight:800;">Save, Restore &amp; Share Digital Twin State</h1>
+        <p style="margin:0.2rem 0 0;font-size:0.8rem;color:var(--muted);">All sandbox sliders, genetics, and saved checkpoints persist locally in your browser.</p>
+      </div>
+      <form method="dialog">
+        <button type="submit" class="btn" autofocus>&times; Close</button>
+      </form>
+    </div>
+
+    <aside class="notice-banner" style="margin-bottom:0.9rem;">
+      <strong>🔒 Privacy-by-Design Transparency:</strong> Why is state stored locally? Health simulation parameters, diary entries, and uploaded VCF/23andMe files are processed 100% client-side in your browser's <code>IndexedDB</code> and <code>localStorage</code>. Zero data is transmitted to external servers or analytics trackers.
+    </aside>
+
+    <div style="display:flex;flex-wrap:wrap;gap:0.5rem;margin-bottom:1rem;">
+      <button type="button" id="btn-save-checkpoint" class="btn btn-primary">📌 Save Current Regimen Checkpoint</button>
+      <button type="button" id="btn-export-json" class="btn">⬇ Download JSON Backup</button>
+      <label class="btn">
+        📂 Restore JSON
+        <input type="file" id="input-import-json" accept=".json" hidden>
+      </label>
+      <button type="button" id="btn-copy-share-url" class="btn btn-emerald">🔗 Copy Shareable URL</button>
+    </div>
+
+    <div id="save-hub-feedback" style="font-size:0.78rem;color:var(--emerald);font-weight:600;min-height:1.2rem;margin-bottom:0.5rem;"></div>
+
+    <div style="margin-bottom:1rem;">
+      <div style="font-size:0.75rem;font-weight:700;text-transform:uppercase;color:var(--muted);margin-bottom:0.35rem;">Saved Browser Checkpoints</div>
+      <div id="saved-checkpoints-list" style="max-height:160px;overflow-y:auto;border:1px solid var(--border);border-radius:0.6rem;padding:0.5rem;font-size:0.8rem;"></div>
+    </div>
+
+    <div style="display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--border);padding-top:0.75rem;font-size:0.76rem;color:var(--muted);">
+      <span>User Data Control: Erase all locally stored checkpoints and overrides anytime.</span>
+      <button type="button" id="btn-erase-all" class="btn" style="color:var(--rose);">🗑 Erase Saved Data</button>
+    </div>
+  </dialog>
+
+  <footer class="site-footer">
+    <div class="container" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:0.75rem;">
+      <div>
+        <strong>ParkinsonPKPD</strong> · Multi-System Quantitative Systems Pharmacology &amp; Closed-Loop Dosage Optimization Showcase (Synthetic Reference: Patient 1, EOPD).
+      </div>
+      <div>
+        <a href="companion.html" style="color:var(--accent);">Open Full Patient 1 Voice &amp; Diary Companion App</a> · Grounded in NCBI PubMed Literature
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
