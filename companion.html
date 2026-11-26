@@ -385,7 +385,7 @@
             <label for="ctrl-morning-dose">06:00 Morning Loading Dose (Levodopa IR)</label>
             <span id="val-morning-dose" class="font-bold text-blue-600 dark:text-blue-400">95 mg</span>
           </div>
-          <input id="ctrl-morning-dose" type="range" min="50" max="250" step="5" value="95" oninput="onControlChange()" class="w-full" />
+          <input id="ctrl-morning-dose"  type="range" min="50" max="250" step="5" value="95" oninput="if(document.getElementById(\'ctrl-pump\'))document.getElementById(\'ctrl-pump\').checked=false;onControlChange()" class="w-full" />
           <label class="flex items-center gap-2 text-xs text-[var(--muted-foreground)] mt-1.5 cursor-pointer">
             <input id="ctrl-dispersed" type="checkbox" checked onchange="onControlChange()" class="rounded" />
             <span>Disperse in 100mL carbonated water + 200mg Vit C (cuts gastric lag 15m &rarr; 7m)</span>
@@ -398,7 +398,7 @@
             <label for="ctrl-maint-dose">Daytime Maintenance Micro-Dose (Levodopa IR)</label>
             <span id="val-maint-dose" class="font-bold text-blue-600 dark:text-blue-400">75 mg</span>
           </div>
-          <input id="ctrl-maint-dose" type="range" min="50" max="200" step="5" value="75" oninput="onControlChange()" class="w-full" />
+          <input id="ctrl-maint-dose"  type="range" min="50" max="200" step="5" value="75" oninput="if(document.getElementById(\'ctrl-pump\'))document.getElementById(\'ctrl-pump\').checked=false;onControlChange()" class="w-full" />
         </div>
 
         <!-- Dosing Interval -->
@@ -407,7 +407,7 @@
             <label for="ctrl-interval">Daytime Dosing Interval (Hours)</label>
             <span id="val-interval" class="font-bold text-blue-600 dark:text-blue-400">Every 3.25 h (4x)</span>
           </div>
-          <input id="ctrl-interval" type="range" min="2.5" max="4.5" step="0.25" value="3.25" oninput="onControlChange()" class="w-full" />
+          <input id="ctrl-interval"  type="range" min="2.5" max="4.5" step="0.25" value="3.25" oninput="if(document.getElementById(\'ctrl-pump\'))document.getElementById(\'ctrl-pump\').checked=false;onControlChange()" class="w-full" />
         </div>
 
         <!-- Multi-Nutrient Meal Controls (Protein, Fat & Splanchnic Carb Load) -->

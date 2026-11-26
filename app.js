@@ -274,11 +274,22 @@
     });
   }
 
+  function syncSliderFill(slider, valueText) {
+    if (!slider) return;
+    slider.style.setProperty("--attr-min", slider.min || 0);
+    slider.style.setProperty("--attr-max", slider.max || 100);
+    slider.style.setProperty("--control-value", slider.value);
+    if (valueText) slider.setAttribute("aria-valuetext", valueText);
+  }
+
   function setReplayDay(dayNum) {
     if (!appData) return;
     activeReplayDay = Math.max(1, Math.min(14, dayNum));
     const slider = document.getElementById("replay-day-slider");
-    if (slider) slider.value = String(activeReplayDay);
+    if (slider) {
+      slider.value = String(activeReplayDay);
+      syncSliderFill(slider, `Day ${activeReplayDay} of 14`);
+    }
     renderDayPills();
 
     const rec = appData.dailyEvolution[activeReplayDay - 1];
@@ -393,7 +404,7 @@
       const yCe = (v) => padT + pH - (Math.min(2.6, Math.max(0, v)) / 2.6) * pH;
       const yCog = (c) => padT + pH - (Math.min(100, Math.max(25, c) - 25) / 75.0) * pH;
 
-      const lidCeil = cur.amantadineEr ? 1.76 * 1.35 * 0.85 : 1.76 * 0.85;
+      const lidCeil = cur.amantadineEr ? 1.76 * 1.35 : 1.76;
       ctx.fillStyle = dark ? "rgba(59, 130, 246, 0.12)" : "rgba(37, 99, 235, 0.09)";
       ctx.fillRect(padL, yCe(lidCeil), pW, yCe(0.80) - yCe(lidCeil));
 
@@ -659,7 +670,7 @@
     const kiLnaa = 7.2;
 
     const ec50Motor = 0.80;
-    const ec50Dys = (cfg.goco ? 1.76 * 1.35 : 1.76) * 0.85;
+    const ec50Dys = cfg.goco ? 1.76 * 1.35 : 1.76;
 
     const meals = [
       { t: 8.25, prot: cfg.prot > 18 ? 12 : 4, fat: cfg.fat > 14 ? 10 : 5, carb: 30 },
@@ -800,6 +811,12 @@
     document.getElementById("sb-int-val").textContent = `${cfg.intH.toFixed(2)} h`;
     document.getElementById("sb-prot-val").textContent = `${cfg.prot} g`;
     document.getElementById("sb-fat-val").textContent = `${cfg.fat} g`;
+
+    syncSliderFill(document.getElementById("sb-morn"), `${cfg.morn} mg`);
+    syncSliderFill(document.getElementById("sb-maint"), `${cfg.maint} mg`);
+    syncSliderFill(document.getElementById("sb-int"), `${cfg.intH.toFixed(2)} hours`);
+    syncSliderFill(document.getElementById("sb-prot"), `${cfg.prot} grams protein`);
+    syncSliderFill(document.getElementById("sb-fat"), `${cfg.fat} grams fat`);
 
     const sim = simulate24hQSP(cfg);
     document.getElementById("sb-kpi-on").textContent = `${sim.goodOnH.toFixed(1)} h`;
@@ -942,8 +959,16 @@
   }
 
   ["sb-morn", "sb-maint", "sb-int", "sb-prot", "sb-fat", "sb-disp", "sb-water", "sb-opi", "sb-roti", "sb-goco", "sb-riva", "sb-walk", "sb-acb", "sb-pump"].forEach((id) => {
-    document.getElementById(id)?.addEventListener("input", updateSandbox);
-    document.getElementById(id)?.addEventListener("change", updateSandbox);
+    const el = document.getElementById(id);
+    if (!el) return;
+    const handler = () => {
+      if ((id === "sb-morn" || id === "sb-maint" || id === "sb-int") && document.getElementById("sb-pump")?.checked) {
+        document.getElementById("sb-pump").checked = false;
+      }
+      updateSandbox();
+    };
+    el.addEventListener("input", handler);
+    el.addEventListener("change", handler);
   });
 
   document.querySelectorAll("[data-preset]").forEach((btn) => {
