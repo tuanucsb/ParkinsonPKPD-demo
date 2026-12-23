@@ -9,7 +9,7 @@
   <meta name="theme-color" content="#2563eb" />
   <link rel="manifest" href="manifest.json" />
   <title>Patient 1 (14.5y PD) — Voice PK/PD, Meal &amp; Brain/Cognitive Companion</title>
-  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="vendor/tailwind-3.4.17.js"></script>
   <style>
     :root {
       --background: #f8fafc;
@@ -1165,6 +1165,13 @@
     let savedSnapshots = [];
     let isInitializing = true;
 
+    // Diary data can come from a shared link or an imported file: escape it before it reaches innerHTML.
+    function escapeHtml(value) {
+      return String(value ?? "").replace(/[&<>"']/g, (ch) => (
+        { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]
+      ));
+    }
+
     const DEFAULT_DIARY = [
       { day: 1, time: "06:45", hours: 6.75, type: "dose", drug: "levodopa_ir", dose: 200, prot: 0, fat: 0, state: "OFF", updrs: 41, dys: 0.0, cog: 58, notes: "Morning akinesia & waking bradyphrenia (mental slowness)" },
       { day: 1, time: "08:30", hours: 8.50, type: "symptom", drug: "", dose: 0, prot: 0, fat: 0, state: "ON_DYSKINESIA", updrs: 17, dys: 2.0, cog: 71, notes: "Peak-dose choreiform dyskinesia after 200mg bolus" },
@@ -1618,7 +1625,7 @@
         btn.classList.remove("mic-listening");
         titleEl.textContent = "Tap & Speak to Log";
         subEl.textContent = "Or dictate into the text box on the right";
-        feedbackEl.innerHTML = `<span class="text-amber-600 dark:text-amber-400">Microphone note (${event.error}): You can also use your phone keyboard's built-in 🎤 dictation in the box above.</span>`;
+        feedbackEl.innerHTML = `<span class="text-amber-600 dark:text-amber-400">Microphone note (${escapeHtml(event.error)}): You can also use your phone keyboard's built-in 🎤 dictation in the box above.</span>`;
       };
 
       recognition.onend = () => {
@@ -1663,7 +1670,7 @@
       onControlChange();
 
       const feedbackEl = document.getElementById("voice-feedback-bar");
-      feedbackEl.innerHTML = `<span class="text-emerald-600 dark:text-emerald-400 font-semibold">✅ ${parsed.ttsSummary}</span> <span class="text-[var(--muted-foreground)]">("${text}")</span>`;
+      feedbackEl.innerHTML = `<span class="text-emerald-600 dark:text-emerald-400 font-semibold">✅ ${escapeHtml(parsed.ttsSummary)}</span> <span class="text-[var(--muted-foreground)]">("${escapeHtml(text)}")</span>`;
       speakText(parsed.ttsSummary, "en-US");
     }
 
@@ -1692,7 +1699,7 @@
 
       const feedbackEl = document.getElementById("voice-feedback-bar");
       const msg = `Logged at ${entry.time}: ${entry.notes}`;
-      feedbackEl.innerHTML = `<span class="text-emerald-600 dark:text-emerald-400 font-semibold">✅ ${msg}</span>`;
+      feedbackEl.innerHTML = `<span class="text-emerald-600 dark:text-emerald-400 font-semibold">✅ ${escapeHtml(msg)}</span>`;
       speakText(msg, "en-US");
     }
 
@@ -1804,31 +1811,31 @@
         const diag = diagnoseDiaryEntry(entry, diaryEntries);
         let eventDesc = "";
         if (entry.type === "dose") {
-          eventDesc = `<span class="font-semibold text-blue-600 dark:text-blue-400">💊 ${entry.drug}</span> (${entry.dose} mg) — <span class="text-[var(--muted-foreground)]">${entry.notes || ""}</span>`;
+          eventDesc = `<span class="font-semibold text-blue-600 dark:text-blue-400">💊 ${escapeHtml(entry.drug)}</span> (${escapeHtml(entry.dose)} mg) — <span class="text-[var(--muted-foreground)]">${escapeHtml(entry.notes)}</span>`;
         } else if (entry.type === "meal") {
-          eventDesc = `<span class="font-semibold text-amber-600 dark:text-amber-400">🍲 Meal</span> (${entry.prot}g prot, ${entry.fat || 0}g fat) — ${entry.notes}`;
+          eventDesc = `<span class="font-semibold text-amber-600 dark:text-amber-400">🍲 Meal</span> (${escapeHtml(entry.prot)}g prot, ${escapeHtml(entry.fat || 0)}g fat) — ${escapeHtml(entry.notes)}`;
         } else if (entry.type === "cognition") {
-          eventDesc = `<span class="font-semibold text-purple-600 dark:text-purple-400">🧠 Brain/Cognition</span> — ${entry.notes}`;
+          eventDesc = `<span class="font-semibold text-purple-600 dark:text-purple-400">🧠 Brain/Cognition</span> — ${escapeHtml(entry.notes)}`;
         } else if (entry.type === "activity") {
-          eventDesc = `<span class="font-semibold text-indigo-600 dark:text-indigo-400">🏃‍♂️ Activity</span> — ${entry.notes}`;
+          eventDesc = `<span class="font-semibold text-indigo-600 dark:text-indigo-400">🏃‍♂️ Activity</span> — ${escapeHtml(entry.notes)}`;
         } else {
-          eventDesc = `<span class="text-[var(--muted-foreground)]">🦾 ${entry.notes || "Motor symptom check-in"}</span>`;
+          eventDesc = `<span class="text-[var(--muted-foreground)]">🦾 ${escapeHtml(entry.notes || "Motor symptom check-in")}</span>`;
         }
 
         const cogVal = entry.cog !== undefined ? entry.cog : 78;
         const tr = document.createElement("tr");
         tr.className = "hover:bg-[var(--secondary)]/50 transition";
         tr.innerHTML = `
-          <td class="py-2.5 px-3 font-mono whitespace-nowrap">Day ${entry.day} @ ${entry.time}</td>
+          <td class="py-2.5 px-3 font-mono whitespace-nowrap">Day ${escapeHtml(entry.day)} @ ${escapeHtml(entry.time)}</td>
           <td class="py-2.5 px-3">${eventDesc}</td>
           <td class="py-2.5 px-3 whitespace-nowrap">
-            <span class="font-semibold">${entry.state}</span>
-            <div class="text-[11px] text-[var(--muted-foreground)]">UPDRS: ${entry.updrs} | Dys: ${entry.dys} | <span class="text-teal-600 dark:text-teal-400 font-semibold">Brain: ${cogVal}/100</span></div>
+            <span class="font-semibold">${escapeHtml(entry.state)}</span>
+            <div class="text-[11px] text-[var(--muted-foreground)]">UPDRS: ${escapeHtml(entry.updrs)} | Dys: ${escapeHtml(entry.dys)} | <span class="text-teal-600 dark:text-teal-400 font-semibold">Brain: ${escapeHtml(cogVal)}/100</span></div>
           </td>
           <td class="py-2.5 px-3">
-            <span class="px-2 py-0.5 rounded-full text-xs font-medium border ${diag.badgeColor}">${diag.badge}</span>
+            <span class="px-2 py-0.5 rounded-full text-xs font-medium border ${diag.badgeColor}">${escapeHtml(diag.badge)}</span>
           </td>
-          <td class="py-2.5 px-3 text-[var(--muted-foreground)]">${diag.action}</td>
+          <td class="py-2.5 px-3 text-[var(--muted-foreground)]">${escapeHtml(diag.action)}</td>
           <td class="py-2.5 px-2 text-right no-print">
             <button onclick="deleteDiaryEntry(${idx})" title="Delete entry" class="text-slate-400 hover:text-rose-500 px-1.5 py-0.5 rounded cursor-pointer">&times;</button>
           </td>
@@ -3095,8 +3102,8 @@
         return `
           <div class="p-2.5 flex items-center justify-between gap-2 hover:bg-[var(--secondary)]/60">
             <div>
-              <div class="font-semibold text-[var(--foreground)]">${s.title}</div>
-              <div class="text-[10px] text-[var(--muted-foreground)]">${dt} • ${nLogs} diary entries</div>
+              <div class="font-semibold text-[var(--foreground)]">${escapeHtml(s.title)}</div>
+              <div class="text-[10px] text-[var(--muted-foreground)]">${escapeHtml(dt)} • ${escapeHtml(nLogs)} diary entries</div>
             </div>
             <div class="flex items-center gap-1.5">
               <button type="button" onclick="restoreCheckpointByIndex(${idx})" class="px-2.5 py-1 rounded bg-blue-600 hover:bg-blue-700 text-white text-[11px] font-semibold cursor-pointer">Restore</button>

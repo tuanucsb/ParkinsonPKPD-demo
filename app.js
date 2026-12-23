@@ -1213,6 +1213,13 @@
     } catch {}
   }
 
+  // Checkpoints can come from an imported file: escape them before they reach innerHTML.
+  function escapeHtml(value) {
+    return String(value ?? "").replace(/[&<>"']/g, (ch) => (
+      { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]
+    ));
+  }
+
   function renderSavedCheckpoints() {
     const box = document.getElementById("saved-checkpoints-list");
     if (!box) return;
@@ -1223,8 +1230,8 @@
     box.innerHTML = savedCheckpoints.map((cp, idx) => `
       <div style="display:flex;justify-content:space-between;align-items:center;padding:0.4rem 0.25rem;border-bottom:1px solid var(--border);">
         <div>
-          <strong>${cp.title}</strong>
-          <div class="mono" style="font-size:0.7rem;color:var(--muted);">${cp.time}</div>
+          <strong>${escapeHtml(cp.title)}</strong>
+          <div class="mono" style="font-size:0.7rem;color:var(--muted);">${escapeHtml(cp.time)}</div>
         </div>
         <div style="display:flex;gap:0.35rem;">
           <button type="button" class="btn" data-restore-idx="${idx}" style="padding:0.25rem 0.55rem;font-size:0.72rem;">Restore</button>

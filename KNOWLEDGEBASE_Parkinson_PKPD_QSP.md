@@ -10,9 +10,9 @@
 
 **Patient 1** is a **62-year-old individual (born 1964)** with **Early-Onset Parkinson's Disease (`EOPD`, onset age ~47, 14.5-year disease duration, Hoehn & Yahr Stage 4)**. At 14.5 years post-onset, progressive loss of substantia nigra pars compacta (`SNc`) presynaptic dopamine terminals has eliminated the vesicular storage buffer (`VMAT2`), causing striatal synaptic dopamine to track pulsatile plasma levodopa with a short equilibration half-life ($t_{1/2,k_{e0}} \approx 22.5\text{ min}$).
 
-To demonstrate how high-frequency biosensor and diary tracking can automatically resolve severe motor fluctuations, meal-induced absorption failures, and cognitive fog, we generated a **14-day minute-by-minute tracking dataset (`14 days × 1,440 min/day = 20,160 minute-level observations`)** in [`data/patient_1_14day_minute_tracking.csv`](file:///Users/tuandinh/Documents/Claude/ParkinsonPKPD/data/patient_1_14day_minute_tracking.csv) and executed our **2-Stage Closed-Loop Live Dosage Optimization Engine** ([`src/live_14day_minute_optimizer.py`](file:///Users/tuandinh/Documents/Claude/ParkinsonPKPD/src/live_14day_minute_optimizer.py)).
+To demonstrate how high-frequency biosensor and diary tracking can automatically resolve severe motor fluctuations, meal-induced absorption failures, and cognitive fog, we generated a **14-day minute-by-minute tracking dataset (`14 days × 1,440 min/day = 20,160 minute-level observations`)** in [`data/patient_1_14day_minute_tracking.csv`](data/patient_1_14day_minute_tracking.csv) and executed our **2-Stage Closed-Loop Live Dosage Optimization Engine** (`src/live_14day_minute_optimizer.py`).
 
-![Patient 1 — 14-Day Minute-by-Minute Tracking & Live Closed-Loop Dosage Optimization](/Users/tuandinh/.gemini/antigravity/brain/2bf1aade-1abe-4d15-bb03-721c29cacd76/patient_1_14day_minute_live_optimization.png)
+*Figure (not included in this repository): Patient 1 — 14-Day Minute-by-Minute Tracking & Live Closed-Loop Dosage Optimization*
 
 ---
 
